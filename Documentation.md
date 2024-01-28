@@ -64,7 +64,7 @@ You can delete the digital signature of a file using wdpe::delete_auth_signature
 ` struct ` `wdpe::image_data_directory` | IMAGE_DATA_DIRECTORY PE-file structure(see winapi IMAGE_DATA_DIRECTORY struct).
 ---
 
-#### ` void ` `delete_payload` `(const std::string& file_path)`
+` void ` `delete_payload` `(const std::string& file_path)`
 
 Deletes data(previously written in the wdpe library format using wdpe::write) without invalidating and breaking the authenticode digital signature. Updates the checksum of the file.
 
@@ -82,7 +82,7 @@ Deletes data(previously written in the wdpe library format using wdpe::write) wi
 
 * `std::system_error` if an error occurs when calling the system function to delete data from the file.
 ---
-#### ` void ` `write` `(const std::string& file_path, const char* data, uint32_t size)` 
+` void ` `write` `(const std::string& file_path, const char* data, uint32_t size)` 
 
 Packages data into the wdpe library format and writes it to the file without invalidating and breaking the authenticode digital signature. Updates the checksum of the file. If data was previously written, overwrites it. 
 
@@ -106,7 +106,7 @@ Packages data into the wdpe library format and writes it to the file without inv
 
 * `std::system_error` if an error occurs when calling the system function to delete data from the file when overwriting.
 ---
-#### `std::vector<char> ` `read` `(const std::string& file_path)` 
+`std::vector<char> ` `read` `(const std::string& file_path)` 
 
 Reads data previously written in the wdpe library format using wdpe::write. Checks the checksum of read data. If the data was damaged, an exception is thrown. 
 
@@ -126,7 +126,7 @@ std::vector<char> with the read data. If there is no data, an empty vector will 
 
 * `wdpe::payload_corrupted` if the injected data is corrupted.
 ---
-#### ` bool ` `is_payload_present` `(const std::string& file_path)` 
+` bool ` `is_payload_present` `(const std::string& file_path)` 
 
 Checks if the file contains injected data in wdpe format (i.e. written using wdpe::write). 
 
@@ -144,7 +144,7 @@ true if wdpe payload is present, false otherwise.
 
 * `wdpe::unknown_file_format` if the file isn't in PE format.
 ---
-#### ` void ` `delete_raw_data` `(const std::string& file_path, uint32_t data_addr)` 
+` void ` `delete_raw_data` `(const std::string& file_path, uint32_t data_addr)` 
 
 Deletes data(previously written using wdpe::write_raw_data) without invalidating and breaking the authenticode digital signature. Updates the checksum of the file.
 
@@ -164,7 +164,7 @@ Deletes data(previously written using wdpe::write_raw_data) without invalidating
 
 * `std::system_error` if an error occurs when calling the system function to delete data from the file.
 ---
-#### ` uint32_t ` `write_raw_data` `(const std::string& file_path, const char* data, uint32_t size)` 
+` uint32_t ` `write_raw_data` `(const std::string& file_path, const char* data, uint32_t size)` 
 
 Writes data to the file without invalidating and breaking the authenticode digital signature. Updates the checksum of the file. Adds alignment in multiples of 8. If data has already been written, the new data will be written to the end of the section with it(after zero alignment bytes).
 
@@ -188,7 +188,7 @@ uint32_t with address of written data in the file.
 
 * `wdpe::auth_signature_not_found` if the file isn't signed.
 ---
-#### ` std::vector<char> ` `read_raw_data` `(const std::string& file_path, uint32_t data_addr, uint32_t size)` 
+` std::vector<char> ` `read_raw_data` `(const std::string& file_path, uint32_t data_addr, uint32_t size)` 
 
 Reads data previously written using wdpe::write_raw_data. 
 
@@ -212,7 +212,7 @@ std::vector<char> with the read data.
 
 * `wdpe::invalid_data_addr` if address of the data in the file is invalid.
 ---
-#### `image_data_directory` `read_image_dir_entry_security` `(const std::string& file_path)` 
+`image_data_directory` `read_image_dir_entry_security` `(const std::string& file_path)` 
 
 Reads OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_SECURITY]. The data injected by the wdpe library is located at the end of this section. Can be useful for reading injected data from the end of the section by address wdpe::pe::image_data_directory.virtual_address. 
 
@@ -230,7 +230,7 @@ wdpe::image_data_directory with virtual_address that contains the address of the
 
 * `wdpe::unknown_file_format` if the file isn't in PE format.
 ---
-#### ` void ` `delete_auth_signature` `(const std::string& file_path)` 
+` void ` `delete_auth_signature` `(const std::string& file_path)` 
 
 Deletes the authenticode digital signature of the file. The injected data will also be deleted. If there is no signature, it does nothing. 
 
@@ -244,7 +244,7 @@ Deletes the authenticode digital signature of the file. The injected data will a
 
 * `wdpe::unknown_file_format` if the file is not in PE format or the data stored at the security directory file offset is not at the end of the file..
 ---
-## class `wdpe::wdpe_error` 
+class `wdpe::wdpe_error` 
 
 ```
 class wdpe::wdpe_error
@@ -253,7 +253,7 @@ class wdpe::wdpe_error
 
 Base class of wdpe library exceptions.
 
-## class `wdpe::payload_corrupted` 
+class `wdpe::payload_corrupted` 
 
 ```
 class wdpe::payload_corrupted
@@ -262,7 +262,7 @@ class wdpe::payload_corrupted
 
 Thrown when the injected data is corrupted.
 
-## class `wdpe::unknown_file_format` 
+class `wdpe::unknown_file_format` 
 
 ```
 class wdpe::unknown_file_format
@@ -271,7 +271,7 @@ class wdpe::unknown_file_format
 
 Thrown when the file format is unknown.
 
-## class `wdpe::invalid_data_addr` 
+class `wdpe::invalid_data_addr` 
 
 ```
 class wdpe::invalid_data_addr
@@ -280,7 +280,7 @@ class wdpe::invalid_data_addr
 
 Thrown when the injected data address is invalid.
 
-## class `wdpe::auth_signature_not_found` 
+class `wdpe::auth_signature_not_found` 
 
 ```
 class wdpe::auth_signature_not_found
@@ -289,7 +289,7 @@ class wdpe::auth_signature_not_found
 
 Thrown when the file is not signed.
 
-## struct `wdpe::image_data_directory` 
+struct `wdpe::image_data_directory` 
 
 IMAGE_DATA_DIRECTORY PE-file structure(see winapi IMAGE_DATA_DIRECTORY struct).
 
