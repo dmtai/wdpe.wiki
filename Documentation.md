@@ -64,7 +64,7 @@ You can delete the digital signature of a file using wdpe::delete_auth_signature
 ` struct ` `wdpe::image_data_directory` | IMAGE_DATA_DIRECTORY PE-file structure(see winapi IMAGE_DATA_DIRECTORY struct).
 ---
 
- ` void ` `delete_payload` `(const std::string& file_path)`
+#### ` void ` `delete_payload` `(const std::string& file_path)`
 
 Deletes data(previously written in the wdpe library format using wdpe::write) without invalidating and breaking the authenticode digital signature. Updates the checksum of the file.
 
