@@ -71,7 +71,8 @@ Deletes data(previously written in the wdpe library format using wdpe::write) wi
 
 * `file_path` supplies path to the file with data. 
 
-#### Exceptions
+**Exceptions**
+
 * `std::ios_base::failure` if there is a problem opening/writing/reading the file. 
 
 * `wdpe::unknown_file_format` if the file is not in PE format or the data stored at the security directory file offset is not at the end of the file.. 
@@ -83,14 +84,17 @@ Deletes data(previously written in the wdpe library format using wdpe::write) wi
 #### ` void ` `write` `(const std::string& file_path, const char* data, uint32_t size)` 
 
 Packages data into the wdpe library format and writes it to the file without invalidating and breaking the authenticode digital signature. Updates the checksum of the file. If data was previously written, overwrites it. 
-#### Parameters
+
+**Parameters**
+
 * `file_path` supplies the path to the file to write data to. 
 
 * `data` supplies pointer to data to write. 
 
 * `size` supplies size of written data. 
 
-#### Exceptions
+**Exceptions**
+
 * `std::ios_base::failure` if there is a problem opening/writing/reading the file. 
 
 * `wdpe::unknown_file_format` if the file is not in PE format or the data stored at the security directory file offset is not at the end of the file.. 
@@ -104,13 +108,17 @@ Packages data into the wdpe library format and writes it to the file without inv
 #### `std::vector<char> ` `read` `(const std::string& file_path)` 
 
 Reads data previously written in the wdpe library format using wdpe::write. Checks the checksum of read data. If the data was damaged, an exception is thrown. 
-#### Parameters
+
+**Parameters**
+
 * `file_path` supplies path to the file with data. 
 
-#### Returns
+**Returns**
+
 std::vector<char> with the read data. If there is no data, an empty vector will be returned. 
 
-#### Exceptions
+**Exceptions**
+
 * `std::ios_base::failure` if there is a problem opening/writing/reading the file. 
 
 * `wdpe::unknown_file_format` if the file isn't in PE format. 
@@ -120,13 +128,17 @@ std::vector<char> with the read data. If there is no data, an empty vector will 
 #### ` bool ` `is_payload_present` `(const std::string& file_path)` 
 
 Checks if the file contains injected data in wdpe format (i.e. written using wdpe::write). 
-#### Parameters
+
+**Parameters**
+
 * `file_path` supplies path to the file with data. 
 
-#### Returns
+**Returns**
+
 true if wdpe payload is present, false otherwise. 
 
-#### Exceptions
+**Exceptions**
+
 * `std::ios_base::failure` if there is a problem opening/writing/reading the file. 
 
 * `wdpe::unknown_file_format` if the file isn't in PE format.
@@ -134,12 +146,15 @@ true if wdpe payload is present, false otherwise.
 #### ` void ` `delete_raw_data` `(const std::string& file_path, uint32_t data_addr)` 
 
 Deletes data(previously written using wdpe::write_raw_data) without invalidating and breaking the authenticode digital signature. Updates the checksum of the file.
-#### Parameters
+
+**Parameters**
+
 * `file_path` supplies path to the file with data. 
 
 * `data_addr` supplies address of the data in the file returned by wdpe::write_raw_data. 
 
-#### Exceptions
+**Exceptions**
+
 * `std::ios_base::failure` if there is a problem opening/writing/reading the file. 
 
 * `wdpe::unknown_file_format` if the file is not in PE format or the data stored at the security directory file offset is not at the end of the file.. 
@@ -151,17 +166,21 @@ Deletes data(previously written using wdpe::write_raw_data) without invalidating
 #### ` uint32_t ` `write_raw_data` `(const std::string& file_path, const char* data, uint32_t size)` 
 
 Writes data to the file without invalidating and breaking the authenticode digital signature. Updates the checksum of the file. Adds alignment in multiples of 8. If data has already been written, the new data will be written to the end of the section with it(after zero alignment bytes).
-#### Parameters
+
+**Parameters**
+
 * `file_path` supplies the path to the file to write data to. 
 
 * `data` supplies pointer to data to write. 
 
 * `size` supplies size of written data. 
 
-#### Returns
+**Returns**
+
 uint32_t with address of written data in the file. 
 
-#### Exceptions
+**Exceptions**
+
 * `std::ios_base::failure` if there is a problem opening/writing/reading the file. 
 
 * `wdpe::unknown_file_format` if the file is not in PE format or the data stored at the security directory file offset is not at the end of the file.. 
@@ -171,17 +190,21 @@ uint32_t with address of written data in the file.
 #### ` std::vector<char> ` `read_raw_data` `(const std::string& file_path, uint32_t data_addr, uint32_t size)` 
 
 Reads data previously written using wdpe::write_raw_data. 
-#### Parameters
+
+**Parameters**
+
 * `file_path` supplies path to the file with data. 
 
 * `data_addr` supplies address of the data in the file. 
 
 * `size` supplies size of the data in bytes. If size == 0, the written data will be read starting at the passed address, including zero alignment bytes. 
 
-#### Returns
+**Returns**
+
 std::vector<char> with the read data. 
 
-#### Exceptions
+**Exceptions**
+
 * `std::ios_base::failure` if there is a problem opening/writing/reading the file. 
 
 * `wdpe::unknown_file_format` if the file isn't in PE format. 
@@ -191,13 +214,17 @@ std::vector<char> with the read data.
 #### `image_data_directory` `read_image_dir_entry_security` `(const std::string& file_path)` 
 
 Reads OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_SECURITY]. The data injected by the wdpe library is located at the end of this section. Can be useful for reading injected data from the end of the section by address wdpe::pe::image_data_directory.virtual_address. 
-#### Parameters
+
+**Parameters**
+
 * `file_path` supplies path to the file. 
 
-#### Returns
+**Returns**
+
 wdpe::image_data_directory with virtual_address that contains the address of the section with digital signature data and data injected by the wdpe library and size of this section. 
 
-#### Exceptions
+**Exceptions**
+
 * `std::ios_base::failure` if there is a problem opening/writing/reading the file. 
 
 * `wdpe::unknown_file_format` if the file isn't in PE format.
@@ -205,10 +232,13 @@ wdpe::image_data_directory with virtual_address that contains the address of the
 #### ` void ` `delete_auth_signature` `(const std::string& file_path)` 
 
 Deletes the authenticode digital signature of the file. The injected data will also be deleted. If there is no signature, it does nothing. 
-#### Parameters
+
+**Parameters**
+
 * `file_path` supplies path to the signed file. 
 
-#### Exceptions
+**Exceptions**
+
 * `std::ios_base::failure` if there is a problem opening/writing/reading the file. 
 
 * `wdpe::unknown_file_format` if the file is not in PE format or the data stored at the security directory file offset is not at the end of the file..
